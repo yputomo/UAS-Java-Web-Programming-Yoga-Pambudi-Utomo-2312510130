@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Mini Library</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+
+<div class="container-fluid">
+
+    <div class="row">
+
+        <!-- Sidebar -->
+        <div class="col-md-2 sidebar">
+
+            <h3 class="text-center text-white mt-4">
+                MiniLibrary
+            </h3>
+
+            <hr class="text-white">
+
+            <div class="list-group">
+
+                <a href="/"
+                   class="list-group-item list-group-item-action active">
+
+                    Master Category
+
+                </a>
+
+                <a href="#"
+                   class="list-group-item list-group-item-action">
+
+                    Master Book
+
+                </a>
+
+                <a href="#"
+                   class="list-group-item list-group-item-action">
+
+                    Logout
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Content -->
+
+        <div class="col-md-10">
+
+            <div class="container mt-4">
+
+                <div class="d-flex justify-content-between">
+
+                    <h2>
+
+                        Master Category
+
+                    </h2>
+
+                    <a href="/new"
+                       class="btn btn-warning">
+
+                        New
+
+                    </a>
+
+                </div>
+
+                <hr>
+
+                <table class="table table-striped table-bordered">
+
+                    <thead class="table-dark">
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Category Name</th>
+
+                        <th width="180">
+
+                            Action
+
+                        </th>
+
+                    </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    <tr th:each="category : ${listCategory}">
+
+                        <td th:text="${category.id}"></td>
+
+                        <td th:text="${category.categoryName}"></td>
+
+                        <td>
+
+                            <a th:href="@{/edit/{id}(id=${category.id})}"
+                               class="btn btn-primary btn-sm">
+
+                                Edit
+
+                            </a>
+
+                            <a th:href="@{/delete/{id}(id=${category.id})}"
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('Yakin ingin menghapus data?')">
+
+                                Delete
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
